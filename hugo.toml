@@ -1,0 +1,56 @@
+baseURL = 'https://example.org/'
+languageCode = 'en-us'
+title = 'My Hugo Site'
+theme = 'ananke'
+
+# Pagination
+[pagination]
+  pagerSize = 10
+  path = 'page'
+
+# Syntax highlighting
+[markup]
+  [markup.highlight]
+    style = 'github'
+    lineNos = true
+    lineNumbersInTable = false
+    tabWidth = 2
+
+[params]
+  description = 'A modern, fast static site built with Hugo'
+  author = 'Your Name'
+  image = '/images/site-image.jpg'  # Default social sharing image
+  
+  # Social media links
+  [params.social]
+    twitter = 'https://twitter.com/yourusername'
+    github = 'https://github.com/yourusername'
+    linkedin = 'https://linkedin.com/in/yourusername'
+
+# Taxonomies
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+# Menu configuration
+[menu]
+  [[menu.main]]
+    name = 'Home'
+    url = '/'
+    weight = 10
+  [[menu.main]]
+    name = 'About'
+    url = '/about/'
+    weight = 20
+  [[menu.main]]
+    name = 'Posts'
+    url = '/posts/'
+    weight = 30
+  [[menu.main]]
+    name = 'Categories'
+    url = '/categories/'
+    weight = 40
+  [[menu.main]]
+    name = 'Tags'
+    url = '/tags/'
+    weight = 50

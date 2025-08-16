@@ -1,0 +1,65 @@
+{{ $type := .Get "type" | default "info" }}
+{{ $title := .Get "title" | default "" }}
+
+<div class="note note-{{ $type }}">
+  {{ if $title }}
+    <div class="note-title">
+      {{ if eq $type "warning" }}⚠️{{ else if eq $type "danger" }}🚨{{ else if eq $type "success" }}✅{{ else if eq $type "tip" }}💡{{ else }}ℹ️{{ end }}
+      {{ $title }}
+    </div>
+  {{ end }}
+  <div class="note-content">
+    {{ .Inner | markdownify }}
+  </div>
+</div>
+
+<style>
+.note {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-left: 4px solid;
+  border-radius: 4px;
+  background: #f8f9fa;
+}
+
+.note-info {
+  border-left-color: #007acc;
+  background: #e7f3ff;
+}
+
+.note-warning {
+  border-left-color: #ff9800;
+  background: #fff3e0;
+}
+
+.note-danger {
+  border-left-color: #f44336;
+  background: #ffebee;
+}
+
+.note-success {
+  border-left-color: #4caf50;
+  background: #e8f5e8;
+}
+
+.note-tip {
+  border-left-color: #9c27b0;
+  background: #f3e5f5;
+}
+
+.note-title {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note-content {
+  margin: 0;
+}
+
+.note-content p:last-child {
+  margin-bottom: 0;
+}
+</style>

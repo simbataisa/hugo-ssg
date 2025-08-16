@@ -1,0 +1,59 @@
+{{ define "main" }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ if .Params.author }}
+        <span class="author">by {{ .Params.author }}</span>
+      {{ end }}
+      {{ if .ReadingTime }}
+        <span class="reading-time">{{ .ReadingTime }} min read</span>
+      {{ end }}
+    </div>
+    
+    {{ if .Params.tags }}
+      <div class="post-tags">
+        {{ range .Params.tags }}
+          <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="tag">#{{ . }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+    
+    {{ if .Params.description }}
+      <p class="post-description">{{ .Params.description }}</p>
+    {{ end }}
+  </header>
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  <footer class="post-footer">
+    {{ if .Params.categories }}
+      <div class="post-categories">
+        <strong>Categories:</strong>
+        {{ range .Params.categories }}
+          <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="category">{{ . }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    <div class="post-navigation">
+      {{ with .PrevInSection }}
+        <a href="{{ .Permalink }}" class="prev-post">← {{ .Title }}</a>
+      {{ end }}
+      {{ with .NextInSection }}
+        <a href="{{ .Permalink }}" class="next-post">{{ .Title }} →</a>
+      {{ end }}
+    </div>
+
+    <div class="post-share">
+      <h4>Share this post:</h4>
+      <a href="https://twitter.com/intent/tweet?text={{ .Title }}&url={{ .Permalink }}" target="_blank" rel="noopener">Twitter</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink }}" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink }}" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+</article>
+{{ end }}

@@ -1,0 +1,67 @@
+{{ define "main" }}
+<div class="posts-list">
+  <header class="list-header">
+    <h1>{{ .Title }}</h1>
+    {{ if .Content }}
+      <div class="list-description">
+        {{ .Content }}
+      </div>
+    {{ end }}
+    <p class="post-count">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</p>
+  </header>
+
+  {{ if .Pages }}
+    <div class="posts-grid">
+      {{ range .Pages }}
+        <article class="post-card">
+          <header class="post-card-header">
+            <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+            <div class="post-meta">
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+              {{ if .ReadingTime }}
+                <span class="reading-time">{{ .ReadingTime }} min read</span>
+              {{ end }}
+            </div>
+          </header>
+
+          {{ if .Params.description }}
+            <p class="post-description">{{ .Params.description }}</p>
+          {{ else }}
+            <p class="post-summary">{{ .Summary }}</p>
+          {{ end }}
+
+          {{ if .Params.tags }}
+            <div class="post-tags">
+              {{ range first 3 .Params.tags }}
+                <span class="tag">#{{ . }}</span>
+              {{ end }}
+              {{ if gt (len .Params.tags) 3 }}
+                <span class="tag-more">+{{ sub (len .Params.tags) 3 }} more</span>
+              {{ end }}
+            </div>
+          {{ end }}
+
+          <footer class="post-card-footer">
+            <a href="{{ .Permalink }}" class="read-more">Read More →</a>
+            {{ if .Params.categories }}
+              <div class="post-categories">
+                {{ range first 2 .Params.categories }}
+                  <span class="category">{{ . }}</span>
+                {{ end }}
+              </div>
+            {{ end }}
+          </footer>
+        </article>
+      {{ end }}
+    </div>
+
+    <!-- Pagination -->
+    {{ template "_internal/pagination.html" . }}
+  {{ else }}
+    <div class="no-posts">
+      <h2>No posts found</h2>
+      <p>There are no posts to display at the moment. Check back later!</p>
+    </div>
+  {{ end }}
+</div>
+{{ end }}

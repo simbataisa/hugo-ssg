@@ -1,0 +1,52 @@
+{{ define "main" }}
+<div class="homepage">
+  <div class="hero-section">
+    <h1 class="hero-title">{{ .Site.Title }}</h1>
+    <p class="hero-description">{{ .Site.Params.description }}</p>
+  </div>
+
+  <div class="recent-posts">
+    <h2>Recent Posts</h2>
+    <div class="posts-grid">
+      {{ range first 3 (where .Site.RegularPages "Type" "posts") }}
+        <article class="post-card">
+          <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+          <p class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            {{ if .Params.tags }}
+              <span class="tags">
+                {{ range .Params.tags }}
+                  <span class="tag">#{{ . }}</span>
+                {{ end }}
+              </span>
+            {{ end }}
+          </p>
+          <p class="post-summary">{{ .Summary }}</p>
+          <a href="{{ .Permalink }}" class="read-more">Read More →</a>
+        </article>
+      {{ end }}
+    </div>
+    <div class="view-all">
+      <a href="/posts/" class="btn-primary">View All Posts</a>
+    </div>
+  </div>
+
+  <div class="features">
+    <h2>Features</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <h3>⚡ Fast</h3>
+        <p>Built with Hugo for lightning-fast performance</p>
+      </div>
+      <div class="feature">
+        <h3>📱 Responsive</h3>
+        <p>Looks great on all devices and screen sizes</p>
+      </div>
+      <div class="feature">
+        <h3>🔍 SEO Ready</h3>
+        <p>Optimized for search engines out of the box</p>
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}
